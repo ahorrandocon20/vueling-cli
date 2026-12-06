@@ -1,0 +1,169 @@
+{
+ "data": {
+  "amsAvy": {
+   "currencyCode": "EUR",
+   "trips": [
+    {
+     "trips": [
+      {
+       "journeysAvailableByMarket": [
+        {
+         "key": "MAD|LPA",
+         "value": [
+          {
+           "journeyKey": "Vll_NTQwM34gfkx_TUFEfjEyLzIwLzIwMjYgMDY6MjB_TFBBfjEyLzIwLzIwMjYgMDg6MTV_fg--",
+           "segments": [
+            {
+             "carrierCodeShare": "I2",
+             "segmentType": "CodeShareMarketing",
+             "segmentKey": "Vll_NTQwM34gfkx_TUFEfjEyLzIwLzIwMjYgMDY6MjB_TFBBfjEyLzIwLzIwMjYgMDg6MTV_fg--",
+             "identifier": {
+              "carrierCode": "VY",
+              "identifier": "5403"
+             },
+             "designator": {
+              "arrival": "2026-12-20T08:15:00.000Z",
+              "departure": "2026-12-20T06:20:00.000Z",
+              "destination": "LPA",
+              "origin": "MAD"
+             },
+             "segmentDuration": 175,
+             "legs": [
+              {
+               "legKey": "NjM5MzMzNDQ0MDAwMDAwMDAwIVZZITU0MDMhICFNQUQhTFBBITc1MTU1NTQ-",
+               "legInfo": {
+                "operatingCarrier": "IB",
+                "operatedByText": "IBERIA EXPRESS FOR IBERIA",
+                "departureTerminal": "4",
+                "arrivalTerminal": null,
+                "arrivalTimeUtc": "2026-12-20T08:15:00.000Z",
+                "departureTimeUtc": "2026-12-20T05:20:00.000Z",
+                "departureTimeVariant": 60,
+                "lid": 462,
+                "sold": 4
+               },
+               "ssrs": [
+                {
+                 "available": 7,
+                 "ssrNestCode": "BSCT"
+                },
+                {
+                 "available": 314,
+                 "ssrNestCode": "GCBG"
+                },
+                {
+                 "available": 15,
+                 "ssrNestCode": "INFT"
+                },
+                {
+                 "available": 40,
+                 "ssrNestCode": "LPRB"
+                },
+                {
+                 "available": 2,
+                 "ssrNestCode": "PETC"
+                },
+                {
+                 "available": 23,
+                 "ssrNestCode": "PRM"
+                },
+                {
+                 "available": 10,
+                 "ssrNestCode": "SVAN"
+                },
+                {
+                 "available": 6,
+                 "ssrNestCode": "UM"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "designator": {
+            "arrival": "2026-12-20T08:15:00.000Z",
+            "departure": "2026-12-20T06:20:00.000Z",
+            "destination": "LPA",
+            "origin": "MAD"
+           },
+           "fares": [
+            {
+             "fareAvailabilityKey": "MH5XSX5_Vll_V0lCQkxXSUF_Q1NCU35_Mn44fk5MUEFNQUQwMDIwMDgwflghMA--",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K4YBrIvxzt50rzIxA9KtnJUkWHGUTn0crMQF4X_foh8VVsSrF4IATVlKPjEXQk16O6p6SLgSZ26JxH5u0eCJ_cqLzVPnDnOuQb0lsfejGK41vZcQPyyl6idWR58Iy2u_PLHhq5cvUYxWw4wPIgdJ0cnVainn-KbbfFLVG6Ts3HNozc7dPx329_NwgS7uCyZmtsaijy0K-a4JBNXW6ut_gXORHlCOD3Jif0Y4xZ2J7gjTqkUkRKUH39Wf6Gd-zaDa7Otybf65F8TGho7z6t6G1cTNP2kgLKfMixjRSXwA_MbQwUgWW6yuSgBkZKd2QATP2sjHJdxukMN55rxerB6QYjfzGdsoUN-hrsBF2yhFCJKPg",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": null,
+               "reference": "MH5XSX5_Vll_V0lCQkxXSUF_Q1NCU35_Mn44fk5MUEFNQUQwMDIwMDgwflg-",
+               "availableCount": 426
+              }
+             ]
+            },
+            {
+             "fareAvailabilityKey": "MH5XSX5_Vll_V0lJQkxXSUF_Q1NPUH5_Mn4xMH5OTFBBTUFEMDAyMDEwMH5YITE-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K4-dyoIJ3i9F-g3LmJq1fw3OWAcpg2maG4zsCzc14NWtxGfEwq37kf_ESQ2isO8OuJ-Y5GzjaeGG43sYTRs-4HdXHBoabCSeZXGmc_wEYe10sOG9OA66Jyg9JApcLJjg_ZiYTmX0nWAjQIAfB3sMTkJsdLBaOJUGk3Zf4e3rvu3bIOmUqG57RQ2-HhueNkwPO-dX0H8kt2kziBKm1p70Y0v0seawCCfZM2tsJxfIH2L0UA-c5da8y5F-Tqlj16Tfp961OitJnQDAMX9mYJ2Wtw5a8c6nZ2Y-oQMmVxZ7R9Q1jPbvtlKF0b-51SndU4iAvR9XFhCfIikdHjsVYcuLpp6WdLtgleoXKLkeZmH_e09Qw",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": null,
+               "reference": "MH5XSX5_Vll_V0lJQkxXSUF_Q1NPUH5_Mn4xMH5OTFBBTUFEMDAyMDEwMH5Y",
+               "availableCount": 426
+              }
+             ]
+            }
+           ],
+           "flightType": "NON_STOP",
+           "duration": 175,
+           "connectionTime": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "faresAvailable": [
+    {
+     "value": {
+      "fares": [
+       {
+        "productClass": "BB",
+        "classOfService": "WI",
+        "fareBasisCode": "WIBBLWIA",
+        "passengerFares": [
+         {
+          "amsFareAmount": 124.57
+         }
+        ],
+        "reference": "MH5XSX5_Vll_V0lCQkxXSUF_Q1NCU35_Mn44fk5MUEFNQUQwMDIwMDgwflg-",
+        "ruleNumber": "CSBS"
+       }
+      ],
+      "fareAvailabilityKey": "MH5XSX5_Vll_V0lCQkxXSUF_Q1NCU35_Mn44fk5MUEFNQUQwMDIwMDgwflghMA--"
+     }
+    },
+    {
+     "value": {
+      "fares": [
+       {
+        "productClass": "IB",
+        "classOfService": "WI",
+        "fareBasisCode": "WIIBLWIA",
+        "passengerFares": [
+         {
+          "amsFareAmount": 162.57
+         }
+        ],
+        "reference": "MH5XSX5_Vll_V0lJQkxXSUF_Q1NPUH5_Mn4xMH5OTFBBTUFEMDAyMDEwMH5Y",
+        "ruleNumber": "CSOP"
+       }
+      ],
+      "fareAvailabilityKey": "MH5XSX5_Vll_V0lJQkxXSUF_Q1NPUH5_Mn4xMH5OTFBBTUFEMDAyMDEwMH5YITE-"
+     }
+    }
+   ],
+   "bundleOffers": []
+  }
+ }
+}

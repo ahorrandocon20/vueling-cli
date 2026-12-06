@@ -1,0 +1,29 @@
+[project]
+name = "vueling-cli"
+version = "0.1.0"
+description = "Vueling flight timetables and fares from the terminal: same-day search with real times, plus the cheapest month fares per route. No account needed."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "typer>=0.15",
+    "rich>=13",
+    "curl-cffi>=0.7.4",
+]
+
+[project.scripts]
+vueling = "vueling.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vueling"]
+
+[tool.ruff.lint]
+# B008: llamar typer.Option/Argument en defaults es el patrón oficial de typer.
+ignore = ["B008"]

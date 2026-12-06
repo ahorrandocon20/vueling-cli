@@ -1,0 +1,427 @@
+{
+ "data": {
+  "amsAvy": {
+   "currencyCode": "EUR",
+   "trips": [
+    {
+     "trips": [
+      {
+       "journeysAvailableByMarket": [
+        {
+         "key": "BCN|MAD",
+         "value": [
+          {
+           "journeyKey": "Vll_NTAwOH4gfkx_QkNOfjEyLzIwLzIwMjYgMDc6MDB_TUFEfjEyLzIwLzIwMjYgMDg6MjV_fg--",
+           "segments": [
+            {
+             "carrierCodeShare": "IB",
+             "segmentType": "CodeShareMarketing",
+             "segmentKey": "Vll_NTAwOH4gfkx_QkNOfjEyLzIwLzIwMjYgMDc6MDB_TUFEfjEyLzIwLzIwMjYgMDg6MjV_fg--",
+             "identifier": {
+              "carrierCode": "VY",
+              "identifier": "5008"
+             },
+             "designator": {
+              "arrival": "2026-12-20T08:25:00.000Z",
+              "departure": "2026-12-20T07:00:00.000Z",
+              "destination": "MAD",
+              "origin": "BCN"
+             },
+             "segmentDuration": 85,
+             "legs": [
+              {
+               "legKey": "NjM5MzMzNDY4MDAwMDAwMDAwIVZZITUwMDghICFCQ04hTUFEITc0ODAyOTY-",
+               "legInfo": {
+                "operatingCarrier": "IB",
+                "operatedByText": "IBERIA",
+                "departureTerminal": "1",
+                "arrivalTerminal": "4",
+                "arrivalTimeUtc": "2026-12-20T07:25:00.000Z",
+                "departureTimeUtc": "2026-12-20T06:00:00.000Z",
+                "departureTimeVariant": 60,
+                "lid": 462,
+                "sold": 0
+               },
+               "ssrs": [
+                {
+                 "available": 7,
+                 "ssrNestCode": "BSCT"
+                },
+                {
+                 "available": 314,
+                 "ssrNestCode": "GCBG"
+                },
+                {
+                 "available": 15,
+                 "ssrNestCode": "INFT"
+                },
+                {
+                 "available": 40,
+                 "ssrNestCode": "LPRB"
+                },
+                {
+                 "available": 2,
+                 "ssrNestCode": "PETC"
+                },
+                {
+                 "available": 23,
+                 "ssrNestCode": "PRM"
+                },
+                {
+                 "available": 10,
+                 "ssrNestCode": "SVAN"
+                },
+                {
+                 "available": 6,
+                 "ssrNestCode": "UM"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "designator": {
+            "arrival": "2026-12-20T08:25:00.000Z",
+            "departure": "2026-12-20T07:00:00.000Z",
+            "destination": "MAD",
+            "origin": "BCN"
+           },
+           "fares": [
+            {
+             "fareAvailabilityKey": "MH5WSX5_Vll_VklCQkxXSUF_Q1NCU35_M34xM35OQkNOTUFEMDAzMDEzMH5YITA-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K4xffBrHnmJ_2SU3YMtee4mv67wZgS-oXRy8VxbriJwrxAPD_dmjQGvJoUm3h8jYVHUZaqLN4rrb7rsa-_sqDqAIkYU4x1fBPdxUo2CqjcHl8_7hnZyBpZ01nWIHk0t06Ti1ZsMC7ranIlJMYJFIyk8sSehIT_8DrNo_4Mj_ie76l8nedvbGiAYncQDAgkoliEovBQ5AcTrpEyOrW4vvUbB8hwIKfEAgl-elgw7xpGumMVZja5kUY49f4ALSRECM2LHouqFFC6BUHOO_eAzJtd35Y47UUOuHY7HGxbZh0DCbexsf6QjAsAI76OQAqEQDcaFExLCM1N6WGwlo5KyRnK0HEhJi1-9ceZAhiYxaIKPVA",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": [],
+               "reference": "MH5WSX5_Vll_VklCQkxXSUF_Q1NCU35_M34xM35OQkNOTUFEMDAzMDEzMH5Y",
+               "availableCount": 430
+              }
+             ]
+            },
+            {
+             "fareAvailabilityKey": "MH5WSX5_Vll_VklJQkxXSUF_Q1NPUH5_M34xM35OQkNOTUFEMDAzMDEzMH5YITE-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K7HP63ZfAgytdVNBUafMSXkyTpvZyKZ1sR-okvZ5we9jrRj477tUIesR1RsDBeqsqK9hPIC9ev8QFmrWLQcQnhZe-XhNa8OJ-JLOk7_iDGIfBpS1rmFnaEUAyHHpsUmJYa3cSmuD5kxWgdvFP2p1mQlt9yOL2Aawf6gpicFTthQztbyuNgtehgRYvQnj9FbLv9DPE5-5GWw_wgF8nm2LZMFQIf-AbUTEk1BOld5FTYKw8pJIk0P5p13DSuvtKypvpWESi7IbJxSNkz28llBnZ0iwxemg-C2Sh0n-DgN-Yji7MJiclRwi3PGBo5ykoxllBd5MwumerxnBi6hL78QVymcJubaGGjjp8j1fONz06epCA",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": [],
+               "reference": "MH5WSX5_Vll_VklJQkxXSUF_Q1NPUH5_M34xM35OQkNOTUFEMDAzMDEzMH5Y",
+               "availableCount": 430
+              }
+             ]
+            }
+           ],
+           "flightType": "NON_STOP",
+           "duration": 85,
+           "connectionTime": 0
+          },
+          {
+           "journeyKey": "Vll_MTAwOH4gfn5CQ05_MTIvMjAvMjAyNiAxODozNX5NQUR_MTIvMjAvMjAyNiAyMDowMH5_",
+           "segments": [
+            {
+             "carrierCodeShare": "VY",
+             "segmentType": "Normal",
+             "segmentKey": "Vll_MTAwOH4gfn5CQ05_MTIvMjAvMjAyNiAxODozNX5NQUR_MTIvMjAvMjAyNiAyMDowMH5_",
+             "identifier": {
+              "carrierCode": "VY",
+              "identifier": "1008"
+             },
+             "designator": {
+              "arrival": "2026-12-20T20:00:00.000Z",
+              "departure": "2026-12-20T18:35:00.000Z",
+              "destination": "MAD",
+              "origin": "BCN"
+             },
+             "segmentDuration": 85,
+             "legs": [
+              {
+               "legKey": "NjM5MzMzODg1MDAwMDAwMDAwIVZZITEwMDghICFCQ04hTUFEITc1NjAzNTk-",
+               "legInfo": {
+                "operatingCarrier": null,
+                "operatedByText": null,
+                "departureTerminal": "1",
+                "arrivalTerminal": "4",
+                "arrivalTimeUtc": "2026-12-20T19:00:00.000Z",
+                "departureTimeUtc": "2026-12-20T17:35:00.000Z",
+                "departureTimeVariant": 60,
+                "lid": 188,
+                "sold": 88
+               },
+               "ssrs": [
+                {
+                 "available": 750,
+                 "ssrNestCode": "BGHD"
+                },
+                {
+                 "available": 3,
+                 "ssrNestCode": "DEPU"
+                },
+                {
+                 "available": 29,
+                 "ssrNestCode": "GCBG"
+                },
+                {
+                 "available": 6,
+                 "ssrNestCode": "INAD"
+                },
+                {
+                 "available": 13,
+                 "ssrNestCode": "INFT"
+                },
+                {
+                 "available": 5,
+                 "ssrNestCode": "PETC"
+                },
+                {
+                 "available": 14,
+                 "ssrNestCode": "PRM"
+                },
+                {
+                 "available": 2,
+                 "ssrNestCode": "SVAN"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "designator": {
+            "arrival": "2026-12-20T20:00:00.000Z",
+            "departure": "2026-12-20T18:35:00.000Z",
+            "destination": "MAD",
+            "origin": "BCN"
+           },
+           "fares": [
+            {
+             "fareAvailabilityKey": "MH5afn5WWX5aQkFMQ1ZZfkJBU0N_fjJ_M35OQkNOTUFEMDAyMDAzMH5YITQ-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K7BdXp6MFkYCcnlHfXg4QeERAHxpeokRinHcwL8oshKd6sxyXMAU5ywIl6zBJjLhzV_kNR1cxA4DwlpRN01it-zuLsKNXl5O3-x-DG8I-rYdMSKO3P7WFq_LHuHATRnJ7C_jI3iPBDefs7EKw9f-_hIY4rEL_g-tpy8BxbWxD3EZ8MfpIYOPIB5hLV5b569TwTUdhd8wByteXk2b6VeH7SOFXNdHEvgJdhmgPnc6U2QM-XrEWLeYaOuJrqOeOzVMQDPLAz0oWi9cqaHAHYyNgqyUfJyR7lMjfre6aeqfBVZhjDYLdqyPBzwwKDZgAIny29dhwDT6Y2eXwx6kKw_v5ZbcSsI7KwrQidHJSmKDUmblA",
+             "details": [
+              {
+               "serviceBundleSetCode": "VYCB",
+               "bundleReferences": [
+                "VllCQSEw",
+                "VllPUCEx",
+                "VllURiEy",
+                "VkNCMyEz",
+                "VkNCMiE0",
+                "VkNCMSE1",
+                "VlBSTyE2"
+               ],
+               "reference": "MH5afn5WWX5aQkFMQ1ZZfkJBU0N_fjJ_M35OQkNOTUFEMDAyMDAzMH5Y",
+               "availableCount": 7
+              }
+             ]
+            },
+            {
+             "fareAvailabilityKey": "MH5afn5WWX5aT1BMQ1ZZfk9QVEN_fjJ_NX5OQkNOTUFEMDAyMDA1MH5YITU-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K4saGz7z1oI1R11QnKzy-nboKKd0w41kRLPmaUf936ze-3ak5XPx1ziggJgpdbEIKPNZe-JqrMHa5_QdUFC_Mj0L-0xDuJHV-NK4rF_yDJeapvfkaMcGKW93fTS-P_xHlo74JMbirDoGf_GufGclcEsNC3aEascR4Tx56B39EZL9vac84sZRn-7xyHEqtPCyoFqQ3PzLqgqG42Y9McRo5l0RKgL0p9gckNIqzTen8Efwd04FAM4S68kITOhNqBqq3Tg0IpowoLP4-86YvjuaelSjOId3r2PcTfRn_3Spmm10qaWcguWn02Wkhij_vszjXzRgGdmRuRcHGmhRaW5lbybEazNsp4_yYx26CeVvltt8w",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": [],
+               "reference": "MH5afn5WWX5aT1BMQ1ZZfk9QVEN_fjJ_NX5OQkNOTUFEMDAyMDA1MH5Y",
+               "availableCount": 7
+              }
+             ]
+            }
+           ],
+           "flightType": "NON_STOP",
+           "duration": 85,
+           "connectionTime": 0
+          },
+          {
+           "journeyKey": "Vll_NTEwMH4gfkx_QkNOfjEyLzIwLzIwMjYgMjE6MTV_TUFEfjEyLzIwLzIwMjYgMjI6NDB_fg--",
+           "segments": [
+            {
+             "carrierCodeShare": "IB",
+             "segmentType": "CodeShareMarketing",
+             "segmentKey": "Vll_NTEwMH4gfkx_QkNOfjEyLzIwLzIwMjYgMjE6MTV_TUFEfjEyLzIwLzIwMjYgMjI6NDB_fg--",
+             "identifier": {
+              "carrierCode": "VY",
+              "identifier": "5100"
+             },
+             "designator": {
+              "arrival": "2026-12-20T22:40:00.000Z",
+              "departure": "2026-12-20T21:15:00.000Z",
+              "destination": "MAD",
+              "origin": "BCN"
+             },
+             "segmentDuration": 85,
+             "legs": [
+              {
+               "legKey": "NjM5MzMzOTgxMDAwMDAwMDAwIVZZITUxMDAhICFCQ04hTUFEITc0ODkzNDg-",
+               "legInfo": {
+                "operatingCarrier": "IB",
+                "operatedByText": "IBERIA",
+                "departureTerminal": "1",
+                "arrivalTerminal": "4S",
+                "arrivalTimeUtc": "2026-12-20T21:40:00.000Z",
+                "departureTimeUtc": "2026-12-20T20:15:00.000Z",
+                "departureTimeVariant": 60,
+                "lid": 462,
+                "sold": 1
+               },
+               "ssrs": [
+                {
+                 "available": 7,
+                 "ssrNestCode": "BSCT"
+                },
+                {
+                 "available": 314,
+                 "ssrNestCode": "GCBG"
+                },
+                {
+                 "available": 15,
+                 "ssrNestCode": "INFT"
+                },
+                {
+                 "available": 40,
+                 "ssrNestCode": "LPRB"
+                },
+                {
+                 "available": 2,
+                 "ssrNestCode": "PETC"
+                },
+                {
+                 "available": 23,
+                 "ssrNestCode": "PRM"
+                },
+                {
+                 "available": 10,
+                 "ssrNestCode": "SVAN"
+                },
+                {
+                 "available": 6,
+                 "ssrNestCode": "UM"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "designator": {
+            "arrival": "2026-12-20T22:40:00.000Z",
+            "departure": "2026-12-20T21:15:00.000Z",
+            "destination": "MAD",
+            "origin": "BCN"
+           },
+           "fares": [
+            {
+             "fareAvailabilityKey": "MH5WSX5_Vll_VklCQkxXSUF_Q1NCU35_M34xM35OQkNOTUFEMDAzMDEzMH5YITA-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K74d1VESPx-YM9llQ3uCocye2zRtEs22Wc9m4j0SNdPNnDXHtiM2godcEDHBTxUwgF8j-s0Kf4ktUNGVnvDrBWUcIdaybuTvN8i3q5iuNqtWcrpyg5Y4aLWe3agOTcdIQCA9CT3_ERia5AEF_wQYg8z5HJj_xgDOa5uARIRKrAT4pOmJ0-RyCI1pBo7VpUsN5oHdDGJkcinAEVjfKPQp6tct4pzvfjlPn1QN-17UULRF_Zpl1PDtr2FkksqKhb2kKvTULBwhA_SssCLQbs_atkjQ5X1P4c7qDDvNownwfCx9XFSx8rs6vf82tMGA8xWvqty58pVm7vMFknJ1hGzNzX172VI8RFVDeFqnPzwfoB-3A",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": [],
+               "reference": "MH5WSX5_Vll_VklCQkxXSUF_Q1NCU35_M34xM35OQkNOTUFEMDAzMDEzMH5Y",
+               "availableCount": 429
+              }
+             ]
+            },
+            {
+             "fareAvailabilityKey": "MH5WSX5_Vll_VklJQkxXSUF_Q1NPUH5_M34xM35OQkNOTUFEMDAzMDEzMH5YITE-",
+             "fareSellKey": "CfDJ8CNS18-zSA5IiwevrNge0K461LsrFQU1lvp52eBB2JnpDxP4E56NrPkAwESJYLucGm8J0r3BPzON8IXAWr5PXl97zu_XL0p11m2olXI9pdSfMHWIrFo6SriMkmNFumIbdQi5xYfrl0EAKDzaB8EH-RwruXPGkwLuk4I-p-JKVGiffaZWiyyfPsKE5VVEpQ_oRKxFusXD2bdKr4_SwEIg99iss5oEyZOYOW9942h87PLUWsLURScPX1wsJdxbcL2MPlpf3l8AZOeWewSXJUeeovPewzgqpRAa136ClnD8wDQhjTGPBzvmVz82fjR1HplzK_-86WCZa5ywgm0aT7DNQnmyzN55VMehu8SmDVPKNSaMz9Mvfs0xMA8jSN3LIY6QlQ",
+             "details": [
+              {
+               "serviceBundleSetCode": null,
+               "bundleReferences": [],
+               "reference": "MH5WSX5_Vll_VklJQkxXSUF_Q1NPUH5_M34xM35OQkNOTUFEMDAzMDEzMH5Y",
+               "availableCount": 429
+              }
+             ]
+            }
+           ],
+           "flightType": "NON_STOP",
+           "duration": 85,
+           "connectionTime": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "faresAvailable": [
+    {
+     "value": {
+      "fares": [
+       {
+        "productClass": "BB",
+        "classOfService": "VI",
+        "fareBasisCode": "VIBBLWIA",
+        "passengerFares": [
+         {
+          "amsFareAmount": 134.86
+         }
+        ],
+        "reference": "MH5WSX5_Vll_VklCQkxXSUF_Q1NCU35_M34xM35OQkNOTUFEMDAzMDEzMH5Y",
+        "ruleNumber": "CSBS"
+       }
+      ],
+      "fareAvailabilityKey": "MH5WSX5_Vll_VklCQkxXSUF_Q1NCU35_M34xM35OQkNOTUFEMDAzMDEzMH5YITA-"
+     }
+    },
+    {
+     "value": {
+      "fares": [
+       {
+        "productClass": "IB",
+        "classOfService": "VI",
+        "fareBasisCode": "VIIBLWIA",
+        "passengerFares": [
+         {
+          "amsFareAmount": 157.96
+         }
+        ],
+        "reference": "MH5WSX5_Vll_VklJQkxXSUF_Q1NPUH5_M34xM35OQkNOTUFEMDAzMDEzMH5Y",
+        "ruleNumber": "CSOP"
+       }
+      ],
+      "fareAvailabilityKey": "MH5WSX5_Vll_VklJQkxXSUF_Q1NPUH5_M34xM35OQkNOTUFEMDAzMDEzMH5YITE-"
+     }
+    },
+    {
+     "value": {
+      "fares": [
+       {
+        "productClass": "BA",
+        "classOfService": "Z",
+        "fareBasisCode": "ZBALCVY",
+        "passengerFares": [
+         {
+          "amsFareAmount": 59.99
+         }
+        ],
+        "reference": "MH5afn5WWX5aQkFMQ1ZZfkJBU0N_fjJ_M35OQkNOTUFEMDAyMDAzMH5Y",
+        "ruleNumber": "BASC"
+       }
+      ],
+      "fareAvailabilityKey": "MH5afn5WWX5aQkFMQ1ZZfkJBU0N_fjJ_M35OQkNOTUFEMDAyMDAzMH5YITQ-"
+     }
+    },
+    {
+     "value": {
+      "fares": [
+       {
+        "productClass": "OP",
+        "classOfService": "Z",
+        "fareBasisCode": "ZOPLCVY",
+        "passengerFares": [
+         {
+          "amsFareAmount": 88.99
+         }
+        ],
+        "reference": "MH5afn5WWX5aT1BMQ1ZZfk9QVEN_fjJ_NX5OQkNOTUFEMDAyMDA1MH5Y",
+        "ruleNumber": "OPTC"
+       }
+      ],
+      "fareAvailabilityKey": "MH5afn5WWX5aT1BMQ1ZZfk9QVEN_fjJ_NX5OQkNOTUFEMDAyMDA1MH5YITU-"
+     }
+    }
+   ],
+   "bundleOffers": []
+  }
+ }
+}
