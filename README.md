@@ -6,12 +6,15 @@ por ruta de los próximos meses. Sin cuenta y sin navegador: llama a la misma
 API que usa el motor de reserva de vueling.com.
 
 Pensado para encajar con [tripes](https://github.com/ahorrandocon20/tripes) —
-el JSON de `search` es el contrato — pero funciona solo igual que `alsa bus`.
+el JSON de `search` y de `batch` es el contrato — pero funciona solo igual que
+`alsa bus`.
 
 ## Features
 
 - `vueling search BCN MAD -d 2026-12-20` — todos los vuelos directos del día,
   con su tarifa más barata y el enlace para comprar.
+- `vueling batch BCN:MAD,BCN:TFN -d 2026-12-20` — varias rutas en una sola
+  sesión anónima: la auth se paga una vez y van 5 rutas a la vez (para tripes).
 - `vueling cheapest MAD --destinations BCN,PMI,IBZ` — el mínimo por destino en
   una sola consulta (el "fare finder" de Vueling).
 - Salida `text` para humanos, `--format json` para scripts.
@@ -30,6 +33,7 @@ uv tool install .
 ```sh
 vueling search BCN MAD -d 2026-12-20
 vueling search BCN MAD -d 2026-12-20 --format json
+vueling batch BCN:MAD,BCN:TFN -d 2026-12-20 --format json
 vueling cheapest MAD --destinations PMI,IBZ,SVQ --months 12
 ```
 
@@ -83,6 +87,31 @@ vueling cheapest MAD --destinations PMI,IBZ,SVQ --months 12
 - El calendario público de Vueling (`cheapest`) va en otra API y sus horas no
   siguen esta convención; por eso `cheapest` solo expone la fecha del mínimo.
 
+### `batch --format json`
+
+Una entrada por ruta en `routes`, con los vuelos en el mismo formato que
+`search` y su propio `shop`; las rutas sin datos quedan en `failed` (una ruta
+sin vuelos directos no es un error, aparece con `count` 0):
+
+```json
+{
+  "date": "2026-12-20",
+  "adults": 1,
+  "count": 4,
+  "routes": [
+    {
+      "origin": "BCN",
+      "destination": "MAD",
+      "count": 3,
+      "flights": ["…cada vuelo igual que en search…"],
+      "shop": {"url": "https://tickets.vueling.com/booking/flightSearch?o=BCN&d=MAD&dd=2026-12-20&…"}
+    }
+  ],
+  "failed": [{"route": "TFN:GMZ", "error": "No valid markets for request."}],
+  "retries": []
+}
+```
+
 ## How it works
 
 Ingeniería inversa sobre el bundle JS de `tickets.vueling.com`:
@@ -92,7 +121,10 @@ Ingeniería inversa sobre el bundle JS de `tickets.vueling.com`:
 2. `POST https://ams.vueling.com/avy/v1/graphql` con la query `GetAvy` — la
    misma que lanza el motor de reserva al listar los vuelos de un día — pide
    una ruta y una fecha, y devuelve journeys con horarios, terminales y fares.
-3. `cheapest` llama a `GET https://apiw.vueling.com/api/v1/bestPrices`, el
+3. `batch` repite esa query por ruta en una sola sesión: la auth se paga una
+   vez y cada hilo abre su propia conexión reutilizando el token. Un bloqueo
+   (403/429) detiene las rutas pendientes y quedan en `failed`.
+4. `cheapest` llama a `GET https://apiw.vueling.com/api/v1/bestPrices`, el
    calendario de mínimos que alimenta la web: un origen, muchos destinos.
 
 Akamai bloquea clientes que no parecen navegadores, por eso el cliente usa

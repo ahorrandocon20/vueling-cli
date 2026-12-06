@@ -100,6 +100,69 @@ def fake_vueling(monkeypatch) -> FakeVueling:
 # --- search_flights --------------------------------------------------------------
 
 
+def test_search_flights_batch_todas_las_rutas_y_una_sola_auth(fake_vueling):
+    routes = [("BCN", "MAD"), ("MAD", "LPA"), ("BJZ", "SDR"), ("BCN", "MAD")]
+    ordered, failed, retries = core.search_flights_batch(routes, "2026-12-20")
+
+    assert [(o, d) for o, d, _f in ordered] == [("BCN", "MAD"), ("MAD", "LPA"), ("BJZ", "SDR")]
+    assert failed == []
+    assert retries == []
+    by_route = {(o, d): f for o, d, f in ordered}
+    assert [f.flight_number for f in by_route[("BCN", "MAD")]] == ["VY5008", "VY1008", "VY5100"]
+    assert by_route[("MAD", "LPA")][0].flight_number == "VY5403"
+    assert by_route[("BJZ", "SDR")] == []  # ruta sin mercados: vacía, no fallida
+    auth_calls = [url for url, _ in fake_vueling.posts if url == core.AUTH_URL]
+    assert len(auth_calls) == 1
+
+
+def test_search_flights_batch_aparta_las_rutas_fallidas(fake_vueling, monkeypatch):
+    original = FakeVueling._graphql
+
+    def with_bad_route(self, payload: dict) -> FakeResponse:
+        criteria = payload["variables"]["requestAVY"]["request"]["criteria"][0]
+        if (criteria["origin"], criteria["destination"]) == ("ZZZ", "YYY"):
+            return FakeResponse(200, PAST_DATE_ERROR)
+        return original(self, payload)
+
+    monkeypatch.setattr(FakeVueling, "_graphql", with_bad_route)
+    ordered, failed, _retries = core.search_flights_batch(
+        [("BCN", "MAD"), ("ZZZ", "YYY")], "2026-12-20"
+    )
+
+    by_route = {(o, d): f for o, d, f in ordered}
+    assert by_route[("BCN", "MAD")] != []
+    assert [entry["route"] for entry in failed] == ["ZZZ:YYY"]
+    assert "departure date is in the past" in failed[0]["error"]
+
+
+def test_search_flights_batch_sin_rutas_es_error(fake_vueling):
+    with pytest.raises(VuelingError, match="al menos una ruta"):
+        core.search_flights_batch([], "2026-12-20")
+
+
+def test_search_flights_batch_un_bloqueo_para_y_marca_las_pendientes(fake_vueling, monkeypatch):
+    original = FakeVueling._graphql
+
+    def with_block(self, payload: dict) -> FakeResponse:
+        criteria = payload["variables"]["requestAVY"]["request"]["criteria"][0]
+        if (criteria["origin"], criteria["destination"]) == ("MAD", "LPA"):
+            return FakeResponse(403, "denied")
+        return original(self, payload)
+
+    monkeypatch.setattr(FakeVueling, "_graphql", with_block)
+    ordered, failed, _retries = core.search_flights_batch(
+        [("BCN", "MAD"), ("MAD", "LPA"), ("BJZ", "SDR")], "2026-12-20"
+    )
+
+    by_route = {(o, d): f for o, d, f in ordered}
+    assert by_route[("BCN", "MAD")] != []
+    # la ruta bloqueada queda fallida y la que no llegó a salir, si no llegó,
+    # también; el lote nunca pierde una ruta: ordered las lista todas
+    routes_failed = {entry["route"] for entry in failed}
+    assert "MAD:LPA" in routes_failed
+    assert routes_failed <= {"MAD:LPA", "BJZ:SDR"}
+
+
 def test_search_flights_parsea_y_ordena_por_hora(fake_vueling):
     flights, retries, shop = search_flights("BCN", "MAD", "2026-12-20")
 

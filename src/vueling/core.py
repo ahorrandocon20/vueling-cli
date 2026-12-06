@@ -7,6 +7,8 @@ Flujo (descubierto con ingeniería inversa sobre el bundle JS de tickets.vueling
 2. POST a `avy/v1/graphql` con la query `GetAvy` (la misma que lanza el motor
    de reserva al listar vuelos de un día): pide una ruta y una fecha, y
    devuelve cada journey con horarios, duración, terminales y fares.
+3. `search_flights_batch` repite ese GraphQL para varias rutas en una sola
+   sesión: la auth se paga una vez y cada hilo reutiliza el token.
 
 Horas: los `designator` de la respuesta van en hora local de cada aeropuerto
 pero serializados con una "Z" falsa; `legInfo.departureTimeUtc/arrivalTimeUtc`
@@ -21,6 +23,7 @@ reintentar queda en la lista `retries` de la respuesta.
 
 from __future__ import annotations
 
+import threading
 import time
 from datetime import date, datetime
 
@@ -47,6 +50,7 @@ CULTURE = "es-ES"
 CURRENCY = "EUR"
 MAX_ADULTS = 9  # máximo del buscador de vueling.com
 MAX_CHEAPEST_MONTHS = 15  # monthsToQuery del calendario de la web
+MAX_PARALLEL_ROUTES = 5  # rutas en vuelo a la vez en batch, el tope ya validado por tripes
 
 REQUEST_TIMEOUT = 60  # segundos
 RETRY_Pauses = (1.0, 2.0)  # segundos antes del segundo y tercer intento
@@ -195,6 +199,104 @@ def search_flights(
     flights = _flights_from_response(response, origin_iata, destination_iata)
     flights.sort(key=lambda flight: flight.departure)
     return flights, retries, shop_url(origin_iata, destination_iata, travel_date, adults)
+
+
+def search_flights_batch(
+    routes: list[tuple[str, str]],
+    travel_date: str,
+    adults: int = 1,
+) -> tuple[list[tuple[str, str, list[VuelingFlight]]], list[dict], list[dict]]:
+    """Busca los vuelos directos de varias rutas en una fecha con una sola sesión.
+
+    La auth anónima se paga una vez; cada hilo abre su propia sesión HTTP y
+    reutiliza el token. Un bloqueo (403/429) detiene las rutas pendientes:
+    quedan como fallidas y se devuelve el resto del resultado, como hace
+    renfe-cli con sus lotes de tarifas.
+
+    Returns:
+        Tupla de (rutas en el orden pedido con sus vuelos, rutas fallidas
+        {"route", "error"}, reintentos).
+
+    Raises:
+        VuelingAuthError: la sesión anónima no se pudo abrir.
+    """
+    if not routes:
+        raise VuelingError("se necesita al menos una ruta para batch")
+    unique: list[tuple[str, str]] = list(dict.fromkeys(routes))
+    retries: list[dict] = []
+
+    auth_session = curl_requests.Session()
+    auth_session.impersonate = "chrome"
+    token = _auth_token(auth_session)
+
+    pending: list[tuple[str, str]] = list(unique)
+    results: dict[tuple[str, str], list[VuelingFlight]] = {}
+    failures: dict[tuple[str, str], str] = {}
+    lock = threading.Lock()
+    stopped = threading.Event()
+    bug: Exception | None = None
+
+    def worker() -> None:
+        nonlocal bug
+        session = curl_requests.Session()
+        session.impersonate = "chrome"
+        while not stopped.is_set():
+            with lock:
+                if not pending:
+                    return
+                origin, dest = pending.pop(0)
+            try:
+                response = _request_with_retries(
+                    session,
+                    "POST",
+                    GRAPHQL_URL,
+                    f"search {origin}-{dest}",
+                    retries,
+                    json=_graphql_payload(origin, dest, travel_date, adults),
+                    headers={"accept": "application/json", "authorization": f"Bearer {token}"},
+                )
+                flights = _flights_from_response(response, origin, dest)
+                flights.sort(key=lambda flight: flight.departure)
+            except VuelingBlockedError:
+                stopped.set()
+                with lock:
+                    failures[(origin, dest)] = "Vueling bloqueó la petición (403/429); espera antes de reintentar"
+            except VuelingError as e:
+                with lock:
+                    failures[(origin, dest)] = str(e)
+            except Exception as e:  # noqa: BLE001 — un bug se relanza en el hilo principal
+                with lock:
+                    if bug is None:
+                        bug = e
+                stopped.set()
+                return
+            else:
+                with lock:
+                    results[(origin, dest)] = flights
+
+    workers = [
+        threading.Thread(target=worker, name=f"vueling-batch-{n}", daemon=True)
+        for n in range(max(1, min(MAX_PARALLEL_ROUTES, len(pending))))
+    ]
+    for worker_thread in workers:
+        worker_thread.start()
+    for worker_thread in workers:
+        worker_thread.join()
+    if bug is not None:
+        raise bug
+
+    ordered = [(origin, dest, results.get((origin, dest), [])) for origin, dest in unique]
+    failed = [
+        {
+            "route": f"{origin}:{dest}",
+            "error": failures.get(
+                (origin, dest), "no consultada: Vueling bloqueó una petición anterior"
+            ),
+        }
+        for origin, dest in unique
+        if (origin, dest) not in results
+    ]
+    return ordered, failed, retries
 
 
 def cheapest_fares(

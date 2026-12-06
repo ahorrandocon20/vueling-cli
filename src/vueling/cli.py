@@ -12,7 +12,14 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from vueling.core import MAX_ADULTS, MAX_CHEAPEST_MONTHS, cheapest_fares, search_flights
+from vueling.core import (
+    MAX_ADULTS,
+    MAX_CHEAPEST_MONTHS,
+    cheapest_fares,
+    search_flights,
+    search_flights_batch,
+    shop_url,
+)
 from vueling.exceptions import VuelingError
 from vueling.models import VuelingFlight
 
@@ -149,6 +156,113 @@ def cheapest(
         return
 
     _print_cheapest(origin, months, fares, retries)
+
+
+@app.command()
+def batch(
+    routes: str = typer.Argument(
+        metavar="RUTAS", help="Rutas ORIG:DEST separadas por comas, p. ej. BCN:MAD,BCN:TFN"
+    ),
+    date: str = typer.Option(..., "--date", "-d", help="Fecha de los vuelos, YYYY-MM-DD"),
+    adults: int = typer.Option(1, "--adults", "-a", help=f"Número de adultos, de 1 a {MAX_ADULTS}"),
+    output_format: str = typer.Option("text", "--format", help="Salida: text o json"),
+) -> None:
+    """Vuelos de varias rutas en una fecha, con una sola sesión anónima.
+
+    La misma búsqueda que `search`, repetida por ruta: la auth se paga una vez
+    y las rutas se reparten entre cinco hilos. Pensado para tripes.
+    """
+    pairs: list[tuple[str, str]] = []
+    for chunk in routes.split(","):
+        route = chunk.strip().upper()
+        if not route:
+            continue
+        origin, _, dest = route.partition(":")
+        if error := _check_iata(origin, "de origen"):
+            _fail(error)
+        if error := _check_iata(dest, "de destino"):
+            _fail(error)
+        if origin == dest:
+            _fail(f"ruta inválida {route}: origen y destino son el mismo")
+        pairs.append((origin, dest))
+    if not pairs:
+        _fail("se necesita al menos una ruta: BCN:MAD,BCN:TFN")
+    if error := _check_date(date):
+        _fail(error)
+    if error := _check_adults(adults):
+        _fail(error)
+    if output_format not in ("text", "json"):
+        _fail(f"formato desconocido {output_format!r}: usa text o json")
+
+    try:
+        results, failed, retries = search_flights_batch(pairs, date, adults)
+    except VuelingError as e:
+        _fail(str(e))
+
+    if output_format == "json":
+        payload = {
+            "date": date,
+            "adults": adults,
+            "count": sum(len(flights) for _origin, _dest, flights in results),
+            "routes": [
+                {
+                    "origin": origin,
+                    "destination": dest,
+                    "count": len(flights),
+                    "flights": [flight.to_dict() for flight in flights],
+                    "shop": {
+                        "url": shop_url(origin, dest, date, adults),
+                        "prefilled": ["origin", "destination", "date", "adults"],
+                        "next": SHOP_NEXT,
+                    },
+                }
+                for origin, dest, flights in results
+            ],
+            "failed": failed,
+            "retries": retries,
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+
+    _print_batch(date, results, failed, retries)
+
+
+def _print_batch(
+    date: str,
+    results: list[tuple[str, str, list[VuelingFlight]]],
+    failed: list[dict],
+    retries: list[dict],
+) -> None:
+    header = Text("vueling-cli ", "bold cyan")
+    header.append(f"· {len(results)} rutas · {date}")
+    console.print(header)
+
+    table = Table(box=None, pad_edge=False)
+    table.add_column("Ruta", style="bold")
+    table.add_column("Vuelos", justify="right")
+    table.add_column("Primero", style="dim")
+    table.add_column("Precio mínimo", justify="right")
+    cheapest: tuple[float, str] | None = None
+    for origin, dest, flights in results:
+        if not flights:
+            table.add_row(f"{origin} → {dest}", "0", "—", "—")
+            continue
+        best = min(flights, key=lambda flight: flight.price_eur)
+        if cheapest is None or best.price_eur < cheapest[0]:
+            cheapest = (best.price_eur, f"{origin} → {dest}")
+        table.add_row(
+            f"{origin} → {dest}",
+            str(len(flights)),
+            _hm(flights[0].departure),
+            f"{best.price_eur:.2f} €",
+        )
+    console.print(table)
+    if cheapest:
+        console.print(Text(f"mínimo del lote: {cheapest[1]} a {cheapest[0]:.2f} €", "green"))
+    for entry in failed:
+        console.print(Text(f"{entry['route']}: {entry['error']}", "yellow"))
+    if retries:
+        console.print(Text(f"reintentos: {len(retries)}", "dim"))
 
 
 def _print_search(

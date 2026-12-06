@@ -1,6 +1,6 @@
 [project]
 name = "vueling-cli"
-version = "0.1.0"
+version = "0.2.0"
 description = "Vueling flight timetables and fares from the terminal: same-day search with real times, plus the cheapest month fares per route. No account needed."
 readme = "README.md"
 requires-python = ">=3.12"

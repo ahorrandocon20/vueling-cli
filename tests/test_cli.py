@@ -62,6 +62,22 @@ def fake_cheapest(monkeypatch):
     return calls
 
 
+@pytest.fixture
+def fake_batch(monkeypatch):
+    calls: list[tuple] = []
+
+    def batch(*args):
+        calls.append(args)
+        return (
+            [("BCN", "MAD", [_flight()]), ("MAD", "LPA", [])],
+            [{"route": "TFN:GMZ", "error": "No valid markets for request."}],
+            RETRIES,
+        )
+
+    monkeypatch.setattr(cli, "search_flights_batch", batch)
+    return calls
+
+
 def _run(*args: str):
     return CliRunner().invoke(cli.app, list(args))
 
@@ -141,3 +157,59 @@ def test_cheapest_valida_meses_y_destinos(fake_cheapest):
         result = _run(*args)
         assert result.exit_code == 1
         assert message in json.loads(result.stderr)["error"]["message"]
+
+
+# --- batch ------------------------------------------------------------------------
+
+
+def test_batch_json_lista_rutas_enlaces_y_fallidas(fake_batch):
+    result = _run(
+        "batch", "bcn:mad, mad:lpa, tfn:gmz", "-d", "2026-12-20", "--adults", "2", "--format", "json"
+    )
+
+    assert result.exit_code == 0
+    assert fake_batch == [([("BCN", "MAD"), ("MAD", "LPA"), ("TFN", "GMZ")], "2026-12-20", 2)]
+    payload = json.loads(result.stdout)
+    assert payload["count"] == 1
+    assert [route["count"] for route in payload["routes"]] == [1, 0]
+    flight = payload["routes"][0]["flights"][0]
+    assert flight["flight_number"] == "VY1008"
+    assert "o=BCN&d=MAD&dd=2026-12-20" in payload["routes"][0]["shop"]["url"]
+    assert "&adt=2" in payload["routes"][0]["shop"]["url"]
+    assert "o=MAD&d=LPA" in payload["routes"][1]["shop"]["url"]
+    assert payload["failed"] == [{"route": "TFN:GMZ", "error": "No valid markets for request."}]
+    assert payload["retries"] == RETRIES
+
+
+def test_batch_texto_muestra_rutas_y_fallidas(fake_batch):
+    result = _run("batch", "BCN:MAD,MAD:LPA", "-d", "2026-12-20")
+
+    assert result.exit_code == 0
+    assert "BCN → MAD" in result.stdout
+    assert "59.99" in result.stdout
+    assert "mínimo del lote: BCN → MAD a 59.99 €" in result.stdout
+
+
+def test_batch_valida_las_rutas(fake_batch):
+    cases = [
+        (("batch", "BCN", "-d", "2026-12-20"), "código de destino inválido"),
+        (("batch", "BCNMAD", "-d", "2026-12-20"), "código de origen inválido"),
+        (("batch", "BCN:MAD,MAD:BCN", "-d", "2026-12-20", "--format", "yaml"), "formato desconocido"),
+        (("batch", "BCN:BCN", "-d", "2026-12-20"), "origen y destino son el mismo"),
+        (("batch", "BCN:MAD", "-d", "20/12/2026"), "fecha inválida"),
+    ]
+    for args, message in cases:
+        result = _run(*args)
+        assert result.exit_code == 1
+        assert message in json.loads(result.stderr)["error"]["message"]
+
+
+def test_batch_error_de_la_api_sale_por_stderr(fake_batch, monkeypatch):
+    def boom(*args):
+        raise cli.VuelingError("Vueling bloqueó la petición")
+
+    monkeypatch.setattr(cli, "search_flights_batch", boom)
+    result = _run("batch", "BCN:MAD", "-d", "2026-12-20", "--format", "json")
+
+    assert result.exit_code == 1
+    assert "bloqueó la petición" in json.loads(result.stderr)["error"]["message"]
